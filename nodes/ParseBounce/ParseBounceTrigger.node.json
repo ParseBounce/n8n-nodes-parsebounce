@@ -1,0 +1,10 @@
+{
+	"node": "@parsebounce/n8n-nodes-parsebounce.parseBounceTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://parsebounce.com/docs/integrations/n8n" }],
+		"primaryDocumentation": [{ "url": "https://parsebounce.com/docs/integrations/n8n" }]
+	}
+}

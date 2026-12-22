@@ -1,0 +1,66 @@
+{
+	"name": "Skip suppressed addresses before sending",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "5b0c5c0e-6a0f-4b53-9a0e-0d8a4a1f0011",
+			"name": "When clicking ‘Execute workflow’",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"mode": "raw",
+				"jsonOutput": "{\n  \"email\": \"nathan@example.com\"\n}",
+				"options": {}
+			},
+			"id": "5b0c5c0e-6a0f-4b53-9a0e-0d8a4a1f0012",
+			"name": "Recipients",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"resource": "suppression",
+				"operation": "check",
+				"projectId": { "__rl": true, "mode": "list", "value": "" },
+				"email": "={{ $json.email }}"
+			},
+			"id": "5b0c5c0e-6a0f-4b53-9a0e-0d8a4a1f0013",
+			"name": "Check suppression",
+			"type": "@parsebounce/n8n-nodes-parsebounce.parseBounce",
+			"typeVersion": 1,
+			"position": [440, 0]
+		},
+		{
+			"parameters": {
+				"conditions": {
+					"options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+					"conditions": [
+						{
+							"id": "5b0c5c0e-6a0f-4b53-9a0e-0d8a4a1f0014",
+							"leftValue": "={{ $json.suppressed }}",
+							"rightValue": "",
+							"operator": { "type": "boolean", "operation": "false", "singleValue": true }
+						}
+					],
+					"combinator": "and"
+				},
+				"options": {}
+			},
+			"id": "5b0c5c0e-6a0f-4b53-9a0e-0d8a4a1f0015",
+			"name": "Keep safe addresses",
+			"type": "n8n-nodes-base.filter",
+			"typeVersion": 2.2,
+			"position": [660, 0]
+		}
+	],
+	"connections": {
+		"When clicking ‘Execute workflow’": { "main": [[{ "node": "Recipients", "type": "main", "index": 0 }]] },
+		"Recipients": { "main": [[{ "node": "Check suppression", "type": "main", "index": 0 }]] },
+		"Check suppression": { "main": [[{ "node": "Keep safe addresses", "type": "main", "index": 0 }]] }
+	},
+	"settings": { "executionOrder": "v1" }
+}

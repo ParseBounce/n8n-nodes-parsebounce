@@ -1,0 +1,34 @@
+{
+	"name": "Email bounces and complaints to Slack",
+	"nodes": [
+		{
+			"parameters": {
+				"projectId": { "__rl": true, "mode": "list", "value": "" },
+				"events": ["bounce", "complaint"]
+			},
+			"id": "5b0c5c0e-6a0f-4b53-9a0e-0d8a4a1f0001",
+			"name": "ParseBounce Trigger",
+			"type": "@parsebounce/n8n-nodes-parsebounce.parseBounceTrigger",
+			"typeVersion": 1,
+			"position": [0, 0],
+			"webhookId": "5b0c5c0e-6a0f-4b53-9a0e-0d8a4a1f0002"
+		},
+		{
+			"parameters": {
+				"select": "channel",
+				"channelId": { "__rl": true, "mode": "name", "value": "#email-alerts" },
+				"text": "={{ $json.type === 'bounce' ? 'Bounce' : 'Complaint' }}: {{ $json.data.email }}\nSubject: {{ $json.data.subject }}\nReason: {{ $json.data.bounce?.reason ?? 'marked as spam' }}",
+				"otherOptions": {}
+			},
+			"id": "5b0c5c0e-6a0f-4b53-9a0e-0d8a4a1f0003",
+			"name": "Send a message",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.3,
+			"position": [220, 0]
+		}
+	],
+	"connections": {
+		"ParseBounce Trigger": { "main": [[{ "node": "Send a message", "type": "main", "index": 0 }]] }
+	},
+	"settings": { "executionOrder": "v1" }
+}
