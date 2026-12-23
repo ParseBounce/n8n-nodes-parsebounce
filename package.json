@@ -1,6 +1,6 @@
 {
 	"name": "@parsebounce/n8n-nodes-parsebounce",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n nodes for ParseBounce: start workflows on email bounces and complaints, send emails, check and manage suppressed addresses",
 	"license": "MIT",
 	"homepage": "https://parsebounce.com/docs/integrations/n8n",
