@@ -1,6 +1,6 @@
 # @parsebounce/n8n-nodes-parsebounce
 
-n8n nodes for [ParseBounce](https://parsebounce.com). Start a workflow when an email bounces or gets a spam complaint, check addresses, and send emails through your own provider.
+n8n nodes for [ParseBounce](https://parsebounce.com/n8n). Start a workflow when an email bounces or gets a spam complaint, check addresses, and send emails through your own provider.
 
 ParseBounce collects bounces, complaints and delivery events from Amazon SES, SendGrid, Mailgun, SparkPost, Postmark, Mandrill, SendPulse and Resend. These nodes work the same way with all of them, so you can change the email provider without changing your workflows.
 
@@ -10,7 +10,13 @@ ParseBounce collects bounces, complaints and delivery events from Amazon SES, Se
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n documentation and enter the package name `@parsebounce/n8n-nodes-parsebounce`.
+The nodes are [verified by n8n](https://n8n.io/integrations/parsebounce/) and work in n8n Cloud and on self-hosted n8n.
+
+1. Open a workflow and add a node.
+2. Search for **ParseBounce** and choose it under **More from the community**.
+3. Click **Install**. Only an owner or admin of the n8n instance can do this. After that, everyone on the instance can use the nodes.
+
+If the search does not find it, verified community nodes may be turned off on your instance. In n8n Cloud, an owner can turn them on in the instance settings. On your own server, you can also install `@parsebounce/n8n-nodes-parsebounce` in **Settings > Community nodes**, see the [n8n documentation](https://docs.n8n.io/integrations/community-nodes/installation/).
 
 ## Credentials
 
@@ -99,7 +105,8 @@ Tested with n8n 3.7.4.
 
 ## Resources
 
-- [ParseBounce for n8n](https://parsebounce.com/docs/integrations/n8n)
+- [ParseBounce for n8n](https://parsebounce.com/n8n)
+- [Setup guide](https://parsebounce.com/docs/integrations/n8n)
 - [ParseBounce webhooks](https://parsebounce.com/docs/api/webhooks)
 - [ParseBounce API](https://parsebounce.com/docs/api)
 - [n8n community nodes](https://docs.n8n.io/integrations/#community-nodes)
